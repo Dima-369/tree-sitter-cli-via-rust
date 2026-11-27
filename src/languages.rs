@@ -12,7 +12,7 @@ pub struct QueryHighlight {
     pub end_byte: usize,
 }
 
-pub static LANGUAGES: [&str; 17] = [
+pub static LANGUAGES: [&str; 19] = [
     "kotlin",
     "php",
     "bash",
@@ -30,6 +30,8 @@ pub static LANGUAGES: [&str; 17] = [
     "markdown",
     "markdown-inline",
     "typst",
+    "fish",
+    "yaml",
 ];
 
 pub enum Language {
@@ -50,6 +52,8 @@ pub enum Language {
     Markdown,
     MarkdownInline,
     Typst,
+    Fish,
+    Yaml,
 }
 
 pub fn map_language_to_enum(language: &str) -> Language {
@@ -71,6 +75,8 @@ pub fn map_language_to_enum(language: &str) -> Language {
         "markdown" => Language::Markdown,
         "markdown-inline" => Language::MarkdownInline,
         "typst" => Language::Typst,
+        "fish" => Language::Fish,
+        "yaml" => Language::Yaml,
         _ => panic!("Unsupported language: {}", language),
     }
 }
@@ -86,6 +92,8 @@ pub fn set_parser_language(language: &str, parser: &mut Parser, language_enum: L
         Language::Java => parser.set_language(&tree_sitter_java::LANGUAGE.into()),
         Language::Rust => parser.set_language(&tree_sitter_rust::LANGUAGE.into()),
         Language::Lua => parser.set_language(&tree_sitter_lua::LANGUAGE.into()),
+        Language::Fish => parser.set_language(&tree_sitter_fish::language()),
+        Language::Yaml => parser.set_language(&tree_sitter_yaml::LANGUAGE.into()),
         Language::Toml => parser.set_language(&tree_sitter_toml::LANGUAGE.into()),
         Language::Groovy => parser.set_language(&tree_sitter_groovy::LANGUAGE.into()),
         Language::Css => parser.set_language(&tree_sitter_css::LANGUAGE.into()),
@@ -239,6 +247,33 @@ number 14 15
             tree_sitter_bash::HIGHLIGHT_QUERY,
             r#"function 0 4
 string 5 9
+"#,
+        )
+    }
+
+    #[test]
+    fn test_fish() {
+        run_test_with_highlights(
+            "echo 'hi'",
+            "fish",
+            tree_sitter_fish::HIGHLIGHTS_QUERY,
+            r#"function 0 4
+string 5 9
+"#,
+        )
+    }
+
+    #[test]
+    fn test_yaml() {
+        run_test_with_highlights(
+            "key: true # c",
+            "yaml",
+            tree_sitter_yaml::HIGHLIGHTS_QUERY,
+            r#"property 0 3
+string 0 3
+punctuation.delimiter 3 4
+boolean 5 9
+comment 10 13
 "#,
         )
     }

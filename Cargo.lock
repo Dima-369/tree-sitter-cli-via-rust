@@ -328,6 +328,7 @@ dependencies = [
  "tree-sitter-bash",
  "tree-sitter-css",
  "tree-sitter-dockerfile",
+ "tree-sitter-fish",
  "tree-sitter-groovy",
  "tree-sitter-html",
  "tree-sitter-java",
@@ -342,6 +343,7 @@ dependencies = [
  "tree-sitter-rust",
  "tree-sitter-toml",
  "tree-sitter-typst",
+ "tree-sitter-yaml",
 ]
 
 [[package]]
@@ -358,6 +360,16 @@ dependencies = [
 name = "tree-sitter-dockerfile"
 version = "0.2.0"
 source = "git+https://github.com/Dima-369/tree-sitter-dockerfile?branch=main#f6ed638885a72b3d242eebf7d2ed399d627b9ea0"
+dependencies = [
+ "cc",
+ "tree-sitter 0.25.2",
+]
+
+[[package]]
+name = "tree-sitter-fish"
+version = "3.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "014e3b299f251e9c2e372e3b5e1b0323ef21196e9aa2e90a5bc1f6130cbe8b18"
 dependencies = [
  "cc",
  "tree-sitter 0.25.2",
@@ -492,6 +504,16 @@ source = "git+https://github.com/uben0/tree-sitter-typst?branch=master#46cf4ded1
 dependencies = [
  "cc",
  "tree-sitter 0.20.10",
+]
+
+[[package]]
+name = "tree-sitter-yaml"
+version = "0.7.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "53c223db85f05e34794f065454843b0668ebc15d240ada63e2b5939f43ce7c97"
+dependencies = [
+ "cc",
+ "tree-sitter-language",
 ]
 
 [[package]]
