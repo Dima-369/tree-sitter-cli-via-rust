@@ -12,7 +12,7 @@ pub struct QueryHighlight {
     pub end_byte: usize,
 }
 
-pub static LANGUAGES: [&str; 19] = [
+pub static LANGUAGES: [&str; 21] = [
     "kotlin",
     "php",
     "bash",
@@ -27,6 +27,8 @@ pub static LANGUAGES: [&str; 19] = [
     "css",
     "html",
     "javascript",
+    "typescript",
+    "tsx",
     "markdown",
     "markdown-inline",
     "typst",
@@ -49,6 +51,8 @@ pub enum Language {
     Css,
     Html,
     Javascript,
+    Typescript,
+    Tsx,
     Markdown,
     MarkdownInline,
     Typst,
@@ -72,6 +76,8 @@ pub fn map_language_to_enum(language: &str) -> Language {
         "css" => Language::Css,
         "html" => Language::Html,
         "javascript" => Language::Javascript,
+        "typescript" => Language::Typescript,
+        "tsx" => Language::Tsx,
         "markdown" => Language::Markdown,
         "markdown-inline" => Language::MarkdownInline,
         "typst" => Language::Typst,
@@ -99,6 +105,8 @@ pub fn set_parser_language(language: &str, parser: &mut Parser, language_enum: L
         Language::Css => parser.set_language(&tree_sitter_css::LANGUAGE.into()),
         Language::Html => parser.set_language(&tree_sitter_html::LANGUAGE.into()),
         Language::Javascript => parser.set_language(&tree_sitter_javascript::LANGUAGE.into()),
+        Language::Typescript => parser.set_language(&tree_sitter_typescript::LANGUAGE_TYPESCRIPT.into()),
+        Language::Tsx => parser.set_language(&tree_sitter_typescript::LANGUAGE_TSX.into()),
         Language::Markdown => parser.set_language(&LANGUAGE.into()),
         Language::MarkdownInline => parser.set_language(&INLINE_LANGUAGE.into()),
         Language::Typst => {

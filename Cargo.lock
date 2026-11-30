@@ -342,6 +342,7 @@ dependencies = [
  "tree-sitter-python",
  "tree-sitter-rust",
  "tree-sitter-toml",
+ "tree-sitter-typescript",
  "tree-sitter-typst",
  "tree-sitter-yaml",
 ]
@@ -492,6 +493,16 @@ dependencies = [
 name = "tree-sitter-toml"
 version = "0.24.0"
 source = "git+https://github.com/Dima-369/tree-sitter-toml?branch=master#4ed3af04d43f4a2c2ae30b94485765861232a866"
+dependencies = [
+ "cc",
+ "tree-sitter-language",
+]
+
+[[package]]
+name = "tree-sitter-typescript"
+version = "0.23.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6c5f76ed8d947a75cc446d5fccd8b602ebf0cde64ccf2ffa434d873d7a575eff"
 dependencies = [
  "cc",
  "tree-sitter-language",
