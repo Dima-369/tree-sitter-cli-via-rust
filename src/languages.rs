@@ -12,7 +12,7 @@ pub struct QueryHighlight {
     pub end_byte: usize,
 }
 
-pub static LANGUAGES: [&str; 21] = [
+pub static LANGUAGES: [&str; 22] = [
     "kotlin",
     "php",
     "bash",
@@ -34,6 +34,7 @@ pub static LANGUAGES: [&str; 21] = [
     "typst",
     "fish",
     "yaml",
+    "just",
 ];
 
 pub enum Language {
@@ -58,6 +59,7 @@ pub enum Language {
     Typst,
     Fish,
     Yaml,
+    Just,
 }
 
 pub fn map_language_to_enum(language: &str) -> Language {
@@ -83,6 +85,7 @@ pub fn map_language_to_enum(language: &str) -> Language {
         "typst" => Language::Typst,
         "fish" => Language::Fish,
         "yaml" => Language::Yaml,
+        "just" => Language::Just,
         _ => panic!("Unsupported language: {}", language),
     }
 }
@@ -100,12 +103,15 @@ pub fn set_parser_language(language: &str, parser: &mut Parser, language_enum: L
         Language::Lua => parser.set_language(&tree_sitter_lua::LANGUAGE.into()),
         Language::Fish => parser.set_language(&tree_sitter_fish::language()),
         Language::Yaml => parser.set_language(&tree_sitter_yaml::LANGUAGE.into()),
+        Language::Just => parser.set_language(&tree_sitter_just::LANGUAGE.into()),
         Language::Toml => parser.set_language(&tree_sitter_toml::LANGUAGE.into()),
         Language::Groovy => parser.set_language(&tree_sitter_groovy::LANGUAGE.into()),
         Language::Css => parser.set_language(&tree_sitter_css::LANGUAGE.into()),
         Language::Html => parser.set_language(&tree_sitter_html::LANGUAGE.into()),
         Language::Javascript => parser.set_language(&tree_sitter_javascript::LANGUAGE.into()),
-        Language::Typescript => parser.set_language(&tree_sitter_typescript::LANGUAGE_TYPESCRIPT.into()),
+        Language::Typescript => {
+            parser.set_language(&tree_sitter_typescript::LANGUAGE_TYPESCRIPT.into())
+        }
         Language::Tsx => parser.set_language(&tree_sitter_typescript::LANGUAGE_TSX.into()),
         Language::Markdown => parser.set_language(&LANGUAGE.into()),
         Language::MarkdownInline => parser.set_language(&INLINE_LANGUAGE.into()),
@@ -282,6 +288,26 @@ string 0 3
 punctuation.delimiter 3 4
 boolean 5 9
 comment 10 13
+"#,
+        )
+    }
+
+    #[test]
+    fn test_just() {
+        run_test_with_highlights(
+            "build name=\"a\": clean\n    echo {{name}}\n",
+            "just",
+            // the file which Kotlin Emacs reads
+            include_str!("../tree-sitter-grammars/tree-sitter-just/queries/just/highlights.scm"),
+            r#"function 0 5
+variable.parameter 6 10
+operator 10 11
+string 11 14
+operator 14 15
+function.call 16 21
+punctuation.bracket 31 33
+variable 33 37
+punctuation.bracket 37 39
 "#,
         )
     }

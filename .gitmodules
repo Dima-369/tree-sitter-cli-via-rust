@@ -49,3 +49,6 @@
 [submodule "tree-sitter-grammars/tree-sitter-typescript"]
 	path = tree-sitter-grammars/tree-sitter-typescript
 	url = https://github.com/tree-sitter/tree-sitter-typescript
+[submodule "tree-sitter-grammars/tree-sitter-just"]
+	path = tree-sitter-grammars/tree-sitter-just
+	url = https://github.com/casey/tree-sitter-just
