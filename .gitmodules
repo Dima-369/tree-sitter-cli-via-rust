@@ -52,3 +52,9 @@
 [submodule "tree-sitter-grammars/tree-sitter-just"]
 	path = tree-sitter-grammars/tree-sitter-just
 	url = https://github.com/casey/tree-sitter-just
+[submodule "tree-sitter-grammars/tree-sitter-markdown"]
+	path = tree-sitter-grammars/tree-sitter-markdown
+	url = https://github.com/tree-sitter-grammars/tree-sitter-markdown.git
+[submodule "tree-sitter-grammars/tree-sitter-typst"]
+	path = tree-sitter-grammars/tree-sitter-typst
+	url = https://github.com/uben0/tree-sitter-typst
