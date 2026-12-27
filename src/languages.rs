@@ -12,7 +12,7 @@ pub struct QueryHighlight {
     pub end_byte: usize,
 }
 
-pub static LANGUAGES: [&str; 22] = [
+pub static LANGUAGES: [&str; 23] = [
     "kotlin",
     "php",
     "bash",
@@ -35,6 +35,7 @@ pub static LANGUAGES: [&str; 22] = [
     "fish",
     "yaml",
     "just",
+    "svelte",
 ];
 
 pub enum Language {
@@ -60,6 +61,7 @@ pub enum Language {
     Fish,
     Yaml,
     Just,
+    Svelte,
 }
 
 pub fn map_language_to_enum(language: &str) -> Language {
@@ -86,6 +88,7 @@ pub fn map_language_to_enum(language: &str) -> Language {
         "fish" => Language::Fish,
         "yaml" => Language::Yaml,
         "just" => Language::Just,
+        "svelte" => Language::Svelte,
         _ => panic!("Unsupported language: {}", language),
     }
 }
@@ -104,6 +107,7 @@ pub fn set_parser_language(language: &str, parser: &mut Parser, language_enum: L
         Language::Fish => parser.set_language(&tree_sitter_fish::language()),
         Language::Yaml => parser.set_language(&tree_sitter_yaml::LANGUAGE.into()),
         Language::Just => parser.set_language(&tree_sitter_just::LANGUAGE.into()),
+        Language::Svelte => parser.set_language(&tree_sitter_svelte_ng::LANGUAGE.into()),
         Language::Toml => parser.set_language(&tree_sitter_toml::LANGUAGE.into()),
         Language::Groovy => parser.set_language(&tree_sitter_groovy::LANGUAGE.into()),
         Language::Css => parser.set_language(&tree_sitter_css::LANGUAGE.into()),
@@ -308,6 +312,41 @@ function.call 16 21
 punctuation.bracket 31 33
 variable 33 37
 punctuation.bracket 37 39
+"#,
+        )
+    }
+
+    #[test]
+    fn test_svelte() {
+        // the files which Kotlin Emacs reads, those of Svelte inherit the ones of HTML
+        let highlights = concat!(
+            include_str!("../tree-sitter-grammars/tree-sitter-html/queries/highlights.scm"),
+            "\n",
+            include_str!("../tree-sitter-grammars/tree-sitter-svelte/queries/highlights.scm"),
+            "\n(svelte_raw_text) @expression\n"
+        );
+        run_test_with_highlights(
+            "{#if a}<b>{c}</b>{/if}",
+            "svelte",
+            highlights,
+            r#"punctuation.bracket 0 1
+tag.delimiter 1 2
+keyword.conditional 2 4
+expression 5 6
+punctuation.bracket 6 7
+punctuation.bracket 7 8
+tag 8 9
+punctuation.bracket 9 10
+punctuation.bracket 10 11
+expression 11 12
+punctuation.bracket 12 13
+punctuation.bracket 13 15
+tag 15 16
+punctuation.bracket 16 17
+punctuation.bracket 17 18
+tag.delimiter 18 19
+keyword.conditional 19 21
+punctuation.bracket 21 22
 "#,
         )
     }

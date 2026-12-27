@@ -58,3 +58,6 @@
 [submodule "tree-sitter-grammars/tree-sitter-typst"]
 	path = tree-sitter-grammars/tree-sitter-typst
 	url = https://github.com/uben0/tree-sitter-typst
+[submodule "tree-sitter-grammars/tree-sitter-svelte"]
+	path = tree-sitter-grammars/tree-sitter-svelte
+	url = https://github.com/tree-sitter-grammars/tree-sitter-svelte

@@ -18,6 +18,7 @@ tree-sitter-lua = "0.2.0"
 tree-sitter-fish = "3.6.0"
 tree-sitter-yaml = "0.7.2"
 tree-sitter-just = "0.2.0"
+tree-sitter-svelte-ng = "1.0.2"
 tree-sitter-css = "0.23.2"
 tree-sitter-html = "0.23.2"
 
